@@ -29,7 +29,7 @@ app.post('/api/loc', (req, res) => {
 
 app.get('/api/captures', (req, res) => {
   const token = req.query.token;
-  if (token !== 'TROCA_ESSE_TOKEN') return res.status(403).send('forbidden');
+  if (token !== 'token085') return res.status(403).send('forbidden');
   if (!fs.existsSync(LOG_FILE)) return res.json([]);
   const lines = fs.readFileSync(LOG_FILE, 'utf8').trim().split('\n').filter(Boolean);
   res.json(lines.map(l => JSON.parse(l)));
